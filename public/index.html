@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-view" id="authView">
+        <div class="brand-panel">
+          <p class="eyebrow">TaskFlow</p>
+          <h1>Plan, track, and finish team work from one focused board.</h1>
+          <p class="lede">Create secure accounts, manage your own tasks, and see changes refresh live across open browser tabs.</p>
+        </div>
+
+        <form class="auth-card" id="authForm">
+          <div>
+            <p class="eyebrow" id="authModeLabel">Welcome back</p>
+            <h2 id="authTitle">Sign in</h2>
+          </div>
+          <label id="nameField">
+            Name
+            <input name="name" autocomplete="name" placeholder="Alex Morgan" />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required placeholder="alex@example.com" />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters" />
+          </label>
+          <button class="primary-btn" type="submit" id="authSubmit">Sign in</button>
+          <button class="link-btn" type="button" id="toggleAuth">Need an account? Create one</button>
+          <p class="message" id="authMessage"></p>
+        </form>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1>Tasks</h1>
+          </div>
+          <div class="user-actions">
+            <span id="currentUser"></span>
+            <button class="secondary-btn" id="logoutBtn">Log out</button>
+          </div>
+        </header>
+
+        <section class="summary-grid" id="summaryGrid"></section>
+
+        <section class="work-area">
+          <form class="task-form" id="taskForm">
+            <input type="hidden" name="id" />
+            <div class="form-header">
+              <h2 id="formTitle">Create task</h2>
+              <button class="icon-btn hidden" type="button" id="cancelEdit" aria-label="Cancel editing">x</button>
+            </div>
+            <label>
+              Title
+              <input name="title" required minlength="2" placeholder="Prepare sprint review" />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4" placeholder="Add context, acceptance notes, or blockers"></textarea>
+            </label>
+            <div class="split-fields">
+              <label>
+                Status
+                <select name="status">
+                  <option value="todo">To do</option>
+                  <option value="in-progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Due date
+              <input name="dueDate" type="date" />
+            </label>
+            <button class="primary-btn" type="submit" id="taskSubmit">Create task</button>
+            <p class="message" id="taskMessage"></p>
+          </form>
+
+          <section class="task-panel">
+            <div class="filters">
+              <input id="searchInput" type="search" placeholder="Search tasks" />
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="todo">To do</option>
+                <option value="in-progress">In progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
